@@ -1,0 +1,159 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+		A1000001 /* GdeMoiDengiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GdeMoiDengiApp.swift; sourceTree = "<group>"; };
+		A1000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A1000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1000004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1000005 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; path = www; sourceTree = "<group>"; };
+		A1000010 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000011 /* GdeMoiDengiApp.swift in Sources */,
+				A1000012 /* ContentView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1000011 /* GdeMoiDengiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001 /* GdeMoiDengiApp.swift */; };
+		A1000012 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000002 /* ContentView.swift */; };
+		A1000020 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000021 /* Assets.xcassets in Resources */,
+				A1000022 /* www in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1000021 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1000004 /* Assets.xcassets */; };
+		A1000022 /* www in Resources */ = {isa = PBXBuildFile; fileRef = A1000005 /* www */; };
+		A1000030 /* GdeMoiDengi */ = {
+			isa = PBXGroup;
+			children = (
+				A1000001 /* GdeMoiDengiApp.swift */,
+				A1000002 /* ContentView.swift */,
+				A1000004 /* Assets.xcassets */,
+				A1000005 /* www */,
+				A1000003 /* Info.plist */,
+			);
+			path = GdeMoiDengi;
+			sourceTree = "<group>";
+		};
+		A1000040 /* Main Group */ = {
+			isa = PBXGroup;
+			children = (
+				A1000030 /* GdeMoiDengi */,
+			);
+			sourceTree = "<group>";
+		};
+		A1000050 /* GdeMoiDengi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GdeMoiDengi.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1000060 /* Target */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1000070 /* BuildConfigurationList */;
+			buildPhases = (
+				A1000010 /* Sources */,
+				A1000020 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GdeMoiDengi;
+			productName = GdeMoiDengi;
+			productReference = A1000050 /* GdeMoiDengi.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A1000070 /* BuildConfigurationList */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1000071 /* Debug */,
+				A1000072 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1000071 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = GdeMoiDengi/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.agy.gdemoidengi;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A1000072 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = GdeMoiDengi/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.agy.gdemoidengi;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A1000080 /* Project */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1400;
+				LastUpgradeCheck = 1400;
+			};
+			buildConfigurationList = A1000090 /* Project Build Configuration List */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ru;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ru,
+				Base,
+			);
+			mainGroup = A1000040 /* Main Group */;
+			productRefGroup = A1000040 /* Main Group */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A1000060 /* Target */,
+			);
+		};
+		A1000090 /* Project Build Configuration List */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1000091 /* Debug */,
+				A1000092 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1000091 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A1000092 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+			};
+			name = Release;
+		};
+	};
+	rootObject = A1000080 /* Project */;
+}

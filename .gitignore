@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Local artifacts & archives
+public/*.apk
+public/*.ipa
+public/*.zip
+public/*.mobileconfig
+
+# Logs & OS files
+*.log
+.DS_Store
+.env
+.env.local
