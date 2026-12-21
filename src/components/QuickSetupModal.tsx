@@ -40,7 +40,6 @@ export const QuickSetupModal: React.FC<QuickSetupModalProps> = ({
   const [currency, setCurrency] = useState<string>(settings.currency);
   const [monthlyTarget, setMonthlyTarget] = useState<number>(settings.monthlyTargetEarnings);
 
-  // Optional 1-tap schedule fill right from Quick Setup
   const [fillPatternId, setFillPatternId] = useState<string>('');
   const [fillMonthsCount, setFillMonthsCount] = useState<number>(3);
   const [fillStartDate, setFillStartDate] = useState<string>(
@@ -113,44 +112,42 @@ export const QuickSetupModal: React.FC<QuickSetupModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#0B1437]/60 backdrop-blur-sm animate-fadeIn"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg bg-[#0e1626] border-t sm:border border-emerald-500/40 rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] overflow-y-auto smooth-scroll shadow-2xl"
+        className="w-full max-w-lg bg-white rounded-t-[28px] sm:rounded-[28px] overflow-hidden max-h-[92vh] overflow-y-auto smooth-scroll shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div className="bg-gradient-to-r from-[#2D6CF6] to-[#4B42E0] px-5 py-4 text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400">
-              <SlidersHorizontal size={18} />
+            <div className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
+              <SlidersHorizontal size={17} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Быстрая настройка</h3>
-              <p className="text-[11px] text-slate-400">
-                {activeEmployeeName ? `Для: ${activeEmployeeName}` : 'Ставка, налог и график за 10 секунд'}
+              <h3 className="text-base font-extrabold">Быстрая настройка</h3>
+              <p className="text-[11px] text-white/80">
+                {activeEmployeeName ? `Профиль: ${activeEmployeeName}` : 'Ставка, налог и график'}
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full bg-slate-800 text-slate-400 hover:text-white"
+            className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"
           >
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
 
-        <div className="space-y-4 my-4">
-          {/* Step 1: Pay Type & Rate */}
-          <div className="bg-slate-900/70 p-3.5 rounded-2xl border border-slate-800">
-            <label className="text-xs font-bold text-emerald-300 flex items-center gap-1.5 mb-2.5">
-              <DollarSign size={14} />
-              1. Как вам платят?
+        <div className="p-4 sm:p-5 space-y-3.5">
+          {/* Step 1: Pay */}
+          <div className="bg-[#F8FAFC] p-3.5 rounded-2xl border border-[#E2E8F0]">
+            <label className="text-xs font-extrabold text-[#3B4BE8] flex items-center gap-1.5 mb-2">
+              <DollarSign size={14} /> 1. Оплата труда
             </label>
 
-            <div className="grid grid-cols-3 gap-2 mb-3">
+            <div className="grid grid-cols-3 gap-1.5 mb-2.5">
               {[
                 { id: 'shift' as PayType, label: 'За смену' },
                 { id: 'hourly' as PayType, label: 'За час' },
@@ -160,10 +157,10 @@ export const QuickSetupModal: React.FC<QuickSetupModalProps> = ({
                   type="button"
                   key={pt.id}
                   onClick={() => setPayType(pt.id)}
-                  className={`py-2 px-2 rounded-xl border text-xs font-bold transition-all active:scale-95 ${
+                  className={`py-2 rounded-xl border-2 text-xs font-bold transition-all ${
                     payType === pt.id
-                      ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300 ring-1 ring-emerald-500/30'
-                      : 'bg-slate-950/60 border-slate-800 text-slate-400'
+                      ? 'bg-[#4A56E8] border-[#4A56E8] text-white'
+                      : 'bg-white border-[#E2E8F0] text-[#475569]'
                   }`}
                 >
                   {pt.label}
@@ -187,15 +184,14 @@ export const QuickSetupModal: React.FC<QuickSetupModalProps> = ({
                   else if (payType === 'hourly') setHourlyRate(val);
                   else setMonthlySalary(val);
                 }}
-                placeholder="Введите сумму"
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-lg font-mono text-white font-extrabold focus:outline-none focus:border-emerald-500"
+                placeholder="Сумма"
+                className="w-full bank-input px-3.5 py-2.5 text-lg font-black tabular-nums"
               />
-              <span className="absolute right-3 top-3 text-xs text-slate-400 font-bold">
-                {currency} {payType === 'shift' ? '/ смена' : payType === 'hourly' ? '/ час' : '/ мес'}
+              <span className="absolute right-3 top-3 text-xs font-bold text-[#64748B]">
+                {currency} {payType === 'shift' ? '/ см' : payType === 'hourly' ? '/ ч' : '/ мес'}
               </span>
             </div>
 
-            {/* Quick preset amounts */}
             <div className="flex flex-wrap gap-1.5">
               {quickRates.map(amt => (
                 <button
@@ -206,7 +202,7 @@ export const QuickSetupModal: React.FC<QuickSetupModalProps> = ({
                     else if (payType === 'hourly') setHourlyRate(amt);
                     else setMonthlySalary(amt);
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-mono font-semibold active:scale-95 transition-all"
+                  className="px-2.5 py-1 rounded-full bg-white border border-[#CBD5E1] text-[#334155] text-[11px] font-bold tabular-nums active:scale-95"
                 >
                   {amt.toLocaleString('ru-RU')} {currency}
                 </button>
@@ -214,40 +210,37 @@ export const QuickSetupModal: React.FC<QuickSetupModalProps> = ({
             </div>
           </div>
 
-          {/* Step 2: Default Hours & Currency */}
-          <div className="bg-slate-900/70 p-3.5 rounded-2xl border border-slate-800">
-            <label className="text-xs font-bold text-sky-300 flex items-center gap-1.5 mb-2">
-              <Clock size={14} />
-              2. Длительность смены и валюта
+          {/* Step 2: Hours & Currency */}
+          <div className="bg-[#F8FAFC] p-3.5 rounded-2xl border border-[#E2E8F0]">
+            <label className="text-xs font-extrabold text-[#3B4BE8] flex items-center gap-1.5 mb-2">
+              <Clock size={14} /> 2. Часы и валюта
             </label>
-
-            <div className="grid grid-cols-4 gap-1.5 mb-3">
+            <div className="grid grid-cols-4 gap-1.5 mb-2.5">
               {[8, 10, 12, 24].map(h => (
                 <button
                   type="button"
                   key={h}
                   onClick={() => setDefaultShiftHours(h)}
-                  className={`py-2 rounded-xl border text-xs font-mono font-bold transition-all active:scale-95 ${
+                  className={`py-2 rounded-xl border-2 text-xs font-extrabold tabular-nums ${
                     defaultShiftHours === h
-                      ? 'bg-sky-500/20 border-sky-400 text-sky-300'
-                      : 'bg-slate-950/60 border-slate-800 text-slate-400'
+                      ? 'bg-[#FACC15] border-[#EAB308] text-[#1E2436]'
+                      : 'bg-white border-[#E2E8F0] text-[#475569]'
                   }`}
                 >
-                  {h} ч
+                  {h}ч
                 </button>
               ))}
             </div>
-
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
               {CURRENCIES.map(cur => (
                 <button
                   type="button"
                   key={cur}
                   onClick={() => setCurrency(cur)}
-                  className={`px-3 py-1.5 rounded-xl border text-xs font-bold shrink-0 transition-all ${
+                  className={`px-3 py-1 rounded-full border text-xs font-bold shrink-0 ${
                     currency === cur
-                      ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
-                      : 'bg-slate-950/60 border-slate-800 text-slate-400'
+                      ? 'bg-[#4A56E8] border-[#4A56E8] text-white'
+                      : 'bg-white border-[#CBD5E1] text-[#475569]'
                   }`}
                 >
                   {cur}
@@ -257,16 +250,15 @@ export const QuickSetupModal: React.FC<QuickSetupModalProps> = ({
           </div>
 
           {/* Step 3: Tax */}
-          <div className="bg-slate-900/70 p-3.5 rounded-2xl border border-slate-800">
-            <label className="text-xs font-bold text-rose-300 flex items-center gap-1.5 mb-2">
-              <Percent size={14} />
-              3. Налог (чтобы сразу видеть «на руки»)
+          <div className="bg-[#F8FAFC] p-3.5 rounded-2xl border border-[#E2E8F0]">
+            <label className="text-xs font-extrabold text-[#3B4BE8] flex items-center gap-1.5 mb-2">
+              <Percent size={14} /> 3. Налог
             </label>
-            <div className="grid grid-cols-3 gap-1.5 mb-2">
+            <div className="grid grid-cols-3 gap-1.5">
               {[
-                { id: 'none' as TaxType, label: '0% Чистыми' },
+                { id: 'none' as TaxType, label: '0% Чист.' },
                 { id: 'ndfl_13' as TaxType, label: '13% НДФЛ' },
-                { id: 'self_employed_4' as TaxType, label: '4% Самоз.' },
+                { id: 'self_employed_4' as TaxType, label: '4% Сам.' },
                 { id: 'self_employed_6' as TaxType, label: '6% ИП' },
                 { id: 'custom' as TaxType, label: 'Свой %' },
               ].map(tx => (
@@ -274,92 +266,84 @@ export const QuickSetupModal: React.FC<QuickSetupModalProps> = ({
                   type="button"
                   key={tx.id}
                   onClick={() => setTaxType(tx.id)}
-                  className={`py-2 px-2 rounded-xl border text-[11px] font-bold transition-all active:scale-95 ${
+                  className={`py-2 px-2 rounded-xl border-2 text-[11px] font-bold ${
                     taxType === tx.id
-                      ? 'bg-rose-500/20 border-rose-500 text-rose-200'
-                      : 'bg-slate-950/60 border-slate-800 text-slate-400'
+                      ? 'bg-[#4A56E8] border-[#4A56E8] text-white'
+                      : 'bg-white border-[#E2E8F0] text-[#475569]'
                   }`}
                 >
                   {tx.label}
                 </button>
               ))}
             </div>
-
             {taxType === 'custom' && (
               <div className="flex items-center gap-2 mt-2">
-                <span className="text-xs text-slate-400">Ваш % налога:</span>
+                <span className="text-xs font-bold text-[#475569]">Свой %:</span>
                 <input
                   type="number"
                   min={0}
                   max={99}
                   value={customTaxPercent}
                   onChange={(e) => setCustomTaxPercent(Number(e.target.value))}
-                  className="w-24 bg-slate-950 border border-rose-500/50 rounded-xl px-3 py-1.5 text-sm font-mono font-bold text-white"
+                  className="w-20 bank-input px-2.5 py-1 text-sm font-bold tabular-nums"
                 />
-                <span className="text-xs text-slate-400 font-bold">%</span>
               </div>
             )}
           </div>
 
-          {/* Step 4: Optional 1-Tap Schedule Auto-Fill */}
-          <div className="bg-indigo-950/30 p-3.5 rounded-2xl border border-indigo-500/30">
-            <label className="text-xs font-bold text-indigo-300 flex items-center gap-1.5 mb-1">
-              <Wand2 size={14} />
-              4. Заполнить график сразу (по желанию)
+          {/* Step 4: Optional Auto-Fill */}
+          <div className="bg-[#EEF2FF] p-3.5 rounded-2xl border border-[#4A56E8]/25">
+            <label className="text-xs font-extrabold text-[#3B4BE8] flex items-center gap-1.5 mb-1.5">
+              <Wand2 size={14} /> 4. Заполнить график (по желанию)
             </label>
-            <p className="text-[11px] text-slate-400 mb-2.5">
-              Выберите график — и мы сами заполним смены вперёд, или оставьте «Не менять», чтобы нажимать по дням вручную.
-            </p>
-
-            <div className="grid grid-cols-3 gap-1.5 mb-2.5">
+            <div className="grid grid-cols-3 gap-1.5 mb-2">
               {[
-                { id: '', label: 'Вручную' },
+                { id: '', label: 'Не менять' },
                 { id: '2_2', label: '2/2' },
                 { id: '3_3', label: '3/3' },
-                { id: '5_2', label: '5/2 (Пн-Пт)' },
-                { id: '1_3', label: '1/3 Сутки' },
-                { id: '1_2', label: '1/2 Сутки' },
+                { id: '5_2', label: '5/2' },
+                { id: '1_3', label: '1/3' },
+                { id: '1_2', label: '1/2' },
               ].map(p => (
                 <button
                   type="button"
                   key={p.id || 'none'}
                   onClick={() => setFillPatternId(p.id)}
-                  className={`py-2 px-2 rounded-xl border text-xs font-bold transition-all active:scale-95 ${
+                  className={`py-1.5 rounded-xl border text-xs font-bold ${
                     fillPatternId === p.id
-                      ? 'bg-indigo-500/30 border-indigo-400 text-white'
-                      : 'bg-slate-900/70 border-slate-800 text-slate-400'
+                      ? 'bg-[#FACC15] border-[#EAB308] text-[#1E2436]'
+                      : 'bg-white border-[#CBD5E1] text-[#475569]'
                   }`}
                 >
                   {p.label}
                 </button>
               ))}
             </div>
-
             {fillPatternId && (
-              <div className="space-y-2 pt-2 border-t border-indigo-500/20">
+              <div className="space-y-2 pt-2 border-t border-[#4A56E8]/20">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] text-slate-300">1-я смена цикла:</span>
+                  <span className="text-[11px] font-bold text-[#334155]">1-я смена цикла:</span>
                   <input
                     type="date"
                     value={fillStartDate}
                     onChange={(e) => setFillStartDate(e.target.value)}
-                    className="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1 text-xs text-white font-mono"
+                    className="bank-input px-2 py-1 text-xs font-bold"
                   />
                 </div>
                 <div className="grid grid-cols-3 gap-1.5">
                   {[
-                    { count: 1, label: '1 месяц' },
-                    { count: 3, label: '3 месяца' },
-                    { count: 12, label: 'Весь год' },
+                    { count: 1, label: '1 мес' },
+                    { count: 3, label: '3 мес' },
+                    { count: 12, label: '12 мес' },
                   ].map(opt => (
                     <button
                       type="button"
                       key={opt.count}
                       onClick={() => setFillMonthsCount(opt.count)}
-                      className={`py-1.5 rounded-xl border text-[11px] font-semibold ${
+                      className={`py-1.5 rounded-xl text-[11px] font-bold ${
                         fillMonthsCount === opt.count
-                          ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300'
-                          : 'bg-slate-900 border-slate-800 text-slate-400'
+                          ? 'bg-[#4A56E8] text-white'
+                          : 'bg-white border border-[#CBD5E1] text-[#475569]'
                       }`}
                     >
                       {opt.label}
@@ -370,38 +354,36 @@ export const QuickSetupModal: React.FC<QuickSetupModalProps> = ({
             )}
           </div>
 
-          {/* Step 5: Monthly Goal */}
-          <div className="bg-slate-900/70 p-3 rounded-2xl border border-slate-800 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-1.5">
-              <Sparkles size={14} className="text-amber-400 shrink-0" />
-              <span className="text-xs font-semibold text-slate-300">Цель за месяц ({currency}):</span>
-            </div>
+          {/* Goal */}
+          <div className="bg-[#F8FAFC] p-3 rounded-2xl border border-[#E2E8F0] flex items-center justify-between gap-3">
+            <span className="text-xs font-bold text-[#334155] flex items-center gap-1.5">
+              <Sparkles size={14} className="text-[#EAB308]" /> Цель за месяц ({currency})
+            </span>
             <input
               type="number"
               value={monthlyTarget || ''}
               onChange={(e) => setMonthlyTarget(Number(e.target.value))}
-              className="w-32 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-sm font-mono font-bold text-amber-300 text-right focus:outline-none focus:border-amber-400"
+              className="w-28 bank-input px-3 py-1.5 text-sm font-extrabold tabular-nums text-right text-[#3B4BE8]"
             />
           </div>
-        </div>
 
-        {/* Save Footer */}
-        <div className="flex items-center gap-2 pt-3 border-t border-slate-800">
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex-1 py-3 px-4 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700"
-          >
-            Отмена
-          </button>
-          <button
-            type="button"
-            onClick={handleSave}
-            className="flex-[2] py-3 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-xs font-extrabold shadow-lg shadow-emerald-500/25 active:scale-95 transition-all flex items-center justify-center gap-1.5"
-          >
-            <Check size={16} />
-            <span>Сохранить и применить</span>
-          </button>
+          <div className="flex items-center gap-2 pt-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex-1 py-3 rounded-full bg-[#F1F5F9] text-[#475569] text-xs font-bold"
+            >
+              Отмена
+            </button>
+            <button
+              type="button"
+              onClick={handleSave}
+              className="flex-[2] py-3 rounded-full btn-yellow text-xs uppercase tracking-wider flex items-center justify-center gap-1.5"
+            >
+              <Check size={16} strokeWidth={2.8} />
+              <span>Применить</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { X, Wand2, Calendar, Check, Sparkles, Clock } from 'lucide-react';
 import { Shift, ShiftType, UserSettings } from '../types/shift';
 import { PRESET_PATTERNS, generateScheduleForMonth } from '../services/scheduleGenerator';
-import { t } from '../i18n/languages';
 
 interface SchedulePatternModalProps {
   isOpen: boolean;
@@ -32,7 +31,6 @@ export const SchedulePatternModal: React.FC<SchedulePatternModalProps> = ({
   activeEmployeeName,
   onApplySchedule,
   settings,
-  lang,
 }) => {
   const firstDayOfMonth = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-01`;
 
@@ -42,7 +40,6 @@ export const SchedulePatternModal: React.FC<SchedulePatternModalProps> = ({
   const [customPattern, setCustomPattern] = useState<ShiftType[]>(['day', 'night', 'day_off', 'day_off']);
   const [shiftHours, setShiftHours] = useState(settings.defaultShiftHours || 12);
 
-  // Always sync startDate when modal opens or selected month/year changes!
   useEffect(() => {
     if (isOpen) {
       setStartDate(`${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-01`);
@@ -79,34 +76,28 @@ export const SchedulePatternModal: React.FC<SchedulePatternModalProps> = ({
     onClose();
   };
 
-  const addCustomType = (type: ShiftType) => {
-    setCustomPattern([...customPattern, type]);
-  };
-
+  const addCustomType = (type: ShiftType) => setCustomPattern([...customPattern, type]);
   const removeCustomType = (index: number) => {
-    if (customPattern.length > 1) {
-      setCustomPattern(customPattern.filter((_, i) => i !== index));
-    }
+    if (customPattern.length > 1) setCustomPattern(customPattern.filter((_, i) => i !== index));
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#0B1437]/60 backdrop-blur-sm animate-fadeIn"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg bg-[#0e1626] border-t sm:border border-indigo-500/30 rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto smooth-scroll shadow-2xl"
+        className="w-full max-w-lg bg-white rounded-t-[28px] sm:rounded-[28px] overflow-hidden max-h-[92vh] overflow-y-auto smooth-scroll shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-          <div className="flex items-center gap-2">
-            <div className="p-1.5 rounded-xl bg-indigo-500/20 text-indigo-400">
+        <div className="bg-gradient-to-r from-[#2D6CF6] to-[#4B42E0] px-5 py-4 text-white flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
               <Wand2 size={18} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Автозаполнение графика</h3>
-              <p className="text-[11px] text-slate-400">
+              <h3 className="text-base font-extrabold">Автозаполнение графика</h3>
+              <p className="text-[11px] text-white/80">
                 {MONTH_NAMES_RU[currentMonth]} {currentYear}
                 {activeEmployeeName ? ` · ${activeEmployeeName}` : ''}
               </p>
@@ -115,84 +106,79 @@ export const SchedulePatternModal: React.FC<SchedulePatternModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full bg-slate-800 text-slate-400 hover:text-white"
+            className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"
           >
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
 
-        {/* Period & Start Date */}
-        <div className="my-3.5 space-y-2.5 bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800">
-          <div>
-            <label className="text-xs font-semibold text-slate-300 mb-1.5 block">
-              На сколько месяцев заполнить:
-            </label>
-            <div className="grid grid-cols-3 gap-1.5">
-              {[
-                { count: 1, label: 'Этот месяц' },
-                { count: 3, label: '3 месяца' },
-                { count: 12, label: 'Весь год (12м)' },
-              ].map(opt => (
-                <button
-                  type="button"
-                  key={opt.count}
-                  onClick={() => setMonthsCount(opt.count)}
-                  className={`py-2 px-2 rounded-xl border text-xs font-bold transition-all active:scale-95 ${
-                    monthsCount === opt.count
-                      ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
-                      : 'bg-slate-950 border-slate-800 text-slate-400'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {selectedPatternId !== '5_2' && (
+        <div className="p-4 sm:p-5 space-y-3.5">
+          {/* Period & Hours */}
+          <div className="bg-[#F8FAFC] p-3.5 rounded-2xl border border-[#E2E8F0] space-y-2.5">
             <div>
-              <label className="text-xs font-semibold text-slate-300 mb-1 flex items-center gap-1.5">
-                <Calendar size={13} className="text-indigo-400" />
-                <span>{t('startDate', lang)} (день 1-й смены цикла):</span>
-              </label>
-              <input
-                type="date"
-                value={startDate}
-                onChange={(e) => setStartDate(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-indigo-500"
-              />
+              <label className="text-xs font-bold text-[#334155] mb-1.5 block">Период заполнения</label>
+              <div className="grid grid-cols-3 gap-1.5">
+                {[
+                  { count: 1, label: 'Этот месяц' },
+                  { count: 3, label: '3 месяца' },
+                  { count: 12, label: 'Весь год' },
+                ].map(opt => (
+                  <button
+                    type="button"
+                    key={opt.count}
+                    onClick={() => setMonthsCount(opt.count)}
+                    className={`py-2 rounded-xl border-2 text-xs font-bold ${
+                      monthsCount === opt.count
+                        ? 'bg-[#4A56E8] border-[#4A56E8] text-white'
+                        : 'bg-white border-[#E2E8F0] text-[#475569]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
             </div>
-          )}
 
-          <div>
-            <label className="text-xs font-semibold text-slate-300 mb-1 flex items-center gap-1.5">
-              <Clock size={13} className="text-sky-400" />
-              <span>Часов в смене:</span>
-            </label>
-            <div className="grid grid-cols-4 gap-1.5">
-              {[8, 10, 12, 24].map(h => (
-                <button
-                  type="button"
-                  key={h}
-                  onClick={() => setShiftHours(h)}
-                  className={`py-1.5 rounded-xl border text-xs font-mono font-bold ${
-                    shiftHours === h
-                      ? 'bg-sky-500/20 border-sky-400 text-sky-300'
-                      : 'bg-slate-950 border-slate-800 text-slate-400'
-                  }`}
-                >
-                  {h} ч
-                </button>
-              ))}
+            {selectedPatternId !== '5_2' && (
+              <div>
+                <label className="text-xs font-bold text-[#334155] mb-1 flex items-center gap-1.5">
+                  <Calendar size={13} className="text-[#4A56E8]" />
+                  <span>День 1-й смены цикла</span>
+                </label>
+                <input
+                  type="date"
+                  value={startDate}
+                  onChange={(e) => setStartDate(e.target.value)}
+                  className="w-full bank-input px-3 py-2 text-sm font-bold"
+                />
+              </div>
+            )}
+
+            <div>
+              <label className="text-xs font-bold text-[#334155] mb-1 flex items-center gap-1.5">
+                <Clock size={13} className="text-[#4A56E8]" />
+                <span>Часов в смене</span>
+              </label>
+              <div className="grid grid-cols-4 gap-1.5">
+                {[8, 10, 12, 24].map(h => (
+                  <button
+                    type="button"
+                    key={h}
+                    onClick={() => setShiftHours(h)}
+                    className={`py-1.5 rounded-xl border-2 text-xs font-extrabold tabular-nums ${
+                      shiftHours === h
+                        ? 'bg-[#FACC15] border-[#EAB308] text-[#1E2436]'
+                        : 'bg-white border-[#E2E8F0] text-[#475569]'
+                    }`}
+                  >
+                    {h}ч
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Presets Grid */}
-        <div className="mb-4">
-          <label className="text-xs font-semibold text-slate-300 mb-2 block">
-            {t('schedulePatterns', lang)}
-          </label>
+          {/* Presets */}
           <div className="space-y-2">
             {PRESET_PATTERNS.map((preset) => {
               const isSelected = selectedPatternId === preset.id;
@@ -204,132 +190,92 @@ export const SchedulePatternModal: React.FC<SchedulePatternModalProps> = ({
                     setSelectedPatternId(preset.id);
                     setShiftHours(preset.defaultHours);
                   }}
-                  className={`w-full p-3 rounded-2xl border text-left transition-all flex items-center justify-between ${
+                  className={`w-full p-3 rounded-2xl border-2 text-left flex items-center justify-between transition-all ${
                     isSelected
-                      ? 'bg-indigo-950/60 border-indigo-500/50 shadow-md ring-1 ring-indigo-500/40 text-white'
-                      : 'bg-slate-900/50 border-slate-800/80 text-slate-300 hover:bg-slate-850'
+                      ? 'bg-[#EEF2FF] border-[#4A56E8]'
+                      : 'bg-[#F8FAFC] border-[#E2E8F0] hover:border-[#CBD5E1]'
                   }`}
                 >
                   <div>
-                    <div className="text-xs font-bold text-slate-100 flex items-center gap-1.5">
-                      <span>{preset.name}</span>
-                    </div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">{preset.description}</div>
+                    <div className="text-xs font-extrabold text-[#1E2436]">{preset.name}</div>
+                    <div className="text-[11px] text-[#64748B] mt-0.5">{preset.description}</div>
                   </div>
-                  <div className={`w-5 h-5 rounded-full flex items-center justify-center border shrink-0 ${
-                    isSelected ? 'bg-indigo-500 border-indigo-400 text-white' : 'border-slate-700'
+                  <div className={`w-5 h-5 rounded-full flex items-center justify-center border-2 shrink-0 ${
+                    isSelected ? 'bg-[#4A56E8] border-[#4A56E8] text-white' : 'border-[#CBD5E1]'
                   }`}>
-                    {isSelected && <Check size={12} />}
+                    {isSelected && <Check size={12} strokeWidth={3} />}
                   </div>
                 </button>
               );
             })}
 
-            {/* Custom Pattern Option */}
             <button
               type="button"
               onClick={() => setSelectedPatternId('custom')}
-              className={`w-full p-3 rounded-2xl border text-left transition-all flex items-center justify-between ${
+              className={`w-full p-3 rounded-2xl border-2 text-left flex items-center justify-between transition-all ${
                 selectedPatternId === 'custom'
-                  ? 'bg-indigo-950/60 border-indigo-500/50 shadow-md ring-1 ring-indigo-500/40 text-white'
-                  : 'bg-slate-900/50 border-slate-800/80 text-slate-300 hover:bg-slate-850'
+                  ? 'bg-[#EEF2FF] border-[#4A56E8]'
+                  : 'bg-[#F8FAFC] border-[#E2E8F0]'
               }`}
             >
               <div>
-                <div className="text-xs font-bold text-slate-100 flex items-center gap-1.5">
-                  <Sparkles size={13} className="text-amber-400" />
-                  <span>{t('patternCustom', lang)} (Конструктор своего цикла)</span>
+                <div className="text-xs font-extrabold text-[#1E2436] flex items-center gap-1.5">
+                  <Sparkles size={13} className="text-[#EAB308]" />
+                  <span>Свой цикл</span>
                 </div>
-                <div className="text-[11px] text-slate-400 mt-0.5">
-                  Задайте свою последовательность смен и выходных
-                </div>
+                <div className="text-[11px] text-[#64748B]">Любая последовательность смен и выходных</div>
               </div>
-              <div className={`w-5 h-5 rounded-full flex items-center justify-center border shrink-0 ${
-                selectedPatternId === 'custom' ? 'bg-indigo-500 border-indigo-400 text-white' : 'border-slate-700'
+              <div className={`w-5 h-5 rounded-full flex items-center justify-center border-2 shrink-0 ${
+                selectedPatternId === 'custom' ? 'bg-[#4A56E8] border-[#4A56E8] text-white' : 'border-[#CBD5E1]'
               }`}>
-                {selectedPatternId === 'custom' && <Check size={12} />}
+                {selectedPatternId === 'custom' && <Check size={12} strokeWidth={3} />}
               </div>
             </button>
           </div>
-        </div>
 
-        {/* Custom pattern builder tools if 'custom' is selected */}
-        {selectedPatternId === 'custom' && (
-          <div className="mb-4 p-3.5 rounded-2xl bg-slate-900 border border-slate-800">
-            <div className="text-xs font-semibold text-slate-300 mb-2">Последовательность дней цикла:</div>
-            <div className="flex flex-wrap gap-1.5 mb-3">
-              {customPattern.map((type, idx) => (
-                <div
-                  key={idx}
-                  onClick={() => removeCustomType(idx)}
-                  className="px-2.5 py-1 rounded-xl bg-slate-800 border border-slate-700 text-xs font-mono text-slate-200 flex items-center gap-1 cursor-pointer hover:border-red-400/50"
-                  title="Нажмите чтобы удалить день"
-                >
-                  <span>{idx + 1}.</span>
-                  <span>{type === 'day' ? '☀️ День' : type === 'night' ? '🌙 Ночь' : type === 'daily_24' ? '⏰ Сутки' : '🏖️ Вых'}</span>
-                  <X size={10} className="text-slate-500 hover:text-red-400 ml-1" />
-                </div>
-              ))}
+          {selectedPatternId === 'custom' && (
+            <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]">
+              <div className="flex flex-wrap gap-1.5 mb-3">
+                {customPattern.map((type, idx) => (
+                  <button
+                    type="button"
+                    key={idx}
+                    onClick={() => removeCustomType(idx)}
+                    className="px-2.5 py-1 rounded-full bg-white border border-[#CBD5E1] text-xs font-bold text-[#1E2436] flex items-center gap-1"
+                  >
+                    <span>{idx + 1}. {type === 'day' ? '☀️' : type === 'night' ? '🌙' : type === 'daily_24' ? '⏰' : '🏖️'}</span>
+                    <X size={11} className="text-[#EF4444]" />
+                  </button>
+                ))}
+              </div>
+              <div className="grid grid-cols-4 gap-1.5">
+                <button type="button" onClick={() => addCustomType('day')} className="py-1.5 rounded-xl bg-[#FEF3C7] text-[#92400E] text-[11px] font-bold">+ День</button>
+                <button type="button" onClick={() => addCustomType('night')} className="py-1.5 rounded-xl bg-[#EEF2FF] text-[#3B4BE8] text-[11px] font-bold">+ Ночь</button>
+                <button type="button" onClick={() => addCustomType('daily_24')} className="py-1.5 rounded-xl bg-[#F3E8FF] text-[#6B21A8] text-[11px] font-bold">+ 24ч</button>
+                <button type="button" onClick={() => addCustomType('day_off')} className="py-1.5 rounded-xl bg-[#E2E8F0] text-[#475569] text-[11px] font-bold">+ Вых</button>
+              </div>
             </div>
+          )}
 
-            <div className="text-[11px] text-slate-400 mb-1.5">Добавить день в цикл:</div>
-            <div className="grid grid-cols-4 gap-1.5">
-              <button
-                type="button"
-                onClick={() => addCustomType('day')}
-                className="py-1.5 px-2 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-medium"
-              >
-                + День
-              </button>
-              <button
-                type="button"
-                onClick={() => addCustomType('night')}
-                className="py-1.5 px-2 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 text-[11px] font-medium"
-              >
-                + Ночь
-              </button>
-              <button
-                type="button"
-                onClick={() => addCustomType('daily_24')}
-                className="py-1.5 px-2 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-500/30 text-[11px] font-medium"
-              >
-                + Сутки
-              </button>
-              <button
-                type="button"
-                onClick={() => addCustomType('day_off')}
-                className="py-1.5 px-2 rounded-lg bg-slate-700/50 text-slate-300 border border-slate-600 text-[11px] font-medium"
-              >
-                + Выходной
-              </button>
-            </div>
+          <div className="flex items-center gap-2 pt-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex-1 py-3 rounded-full bg-[#F1F5F9] text-[#475569] text-xs font-bold"
+            >
+              Отмена
+            </button>
+            <button
+              type="button"
+              onClick={handleApply}
+              className="flex-[2] py-3 rounded-full btn-yellow text-xs uppercase tracking-wider flex items-center justify-center gap-1.5"
+            >
+              <Sparkles size={15} />
+              <span>
+                {monthsCount === 1 ? 'Заполнить месяц' : monthsCount === 3 ? 'Заполнить 3 мес.' : 'Заполнить год'}
+              </span>
+            </button>
           </div>
-        )}
-
-        {/* Action button */}
-        <div className="flex items-center gap-2 pt-2 border-t border-slate-800">
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex-1 py-3 px-4 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700"
-          >
-            {t('cancel', lang)}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleApply}
-            className="flex-[2] py-3 px-5 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 text-white text-xs font-bold shadow-lg shadow-indigo-500/20 active:scale-95 transition-all flex items-center justify-center gap-1.5"
-          >
-            <Sparkles size={16} />
-            <span>
-              {monthsCount === 1
-                ? 'Заполнить месяц'
-                : monthsCount === 3
-                ? 'Заполнить на 3 мес.'
-                : 'Заполнить на год'}
-            </span>
-          </button>
         </div>
       </div>
     </div>

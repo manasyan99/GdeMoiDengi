@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react';
-import { ChevronLeft, ChevronRight, ChevronDown, Wand2, Calendar, SlidersHorizontal, X } from 'lucide-react';
-import { SUPPORTED_LANGUAGES } from '../i18n/languages';
+import { ChevronLeft, ChevronRight, ChevronDown, Bell, SlidersHorizontal, X } from 'lucide-react';
 import { Shift } from '../types/shift';
 import { getYearMonthFromDateStr } from '../utils/date';
+import { NextAlarmInfo } from '../services/alarmService';
 
 interface HeaderProps {
   currentDate: Date;
@@ -10,9 +10,9 @@ interface HeaderProps {
   onNextMonth: () => void;
   onSelectMonthYear: (year: number, month: number) => void;
   onToday: () => void;
-  onOpenScheduleModal: () => void;
+  onOpenAlarms: () => void;
   onOpenQuickSetup: () => void;
-  onOpenLanguageModal: () => void;
+  nextAlarm?: NextAlarmInfo | null;
   shifts?: Shift[];
   lang: string;
 }
@@ -31,9 +31,9 @@ export const Header: React.FC<HeaderProps> = ({
   onNextMonth,
   onSelectMonthYear,
   onToday,
-  onOpenScheduleModal,
+  onOpenAlarms,
   onOpenQuickSetup,
-  onOpenLanguageModal,
+  nextAlarm,
   shifts = [],
   lang,
 }) => {
@@ -43,14 +43,11 @@ export const Header: React.FC<HeaderProps> = ({
   const monthNames = MONTH_NAMES[lang] || MONTH_NAMES.ru;
   const activeYear = currentDate.getFullYear();
   const activeMonth = currentDate.getMonth();
-  const monthLabel = monthNames[activeMonth];
+  const monthShortLabel = lang === 'ru' ? MONTH_SHORT_RU[activeMonth] : monthNames[activeMonth].slice(0, 3);
 
   const now = new Date();
   const isCurrentMonth = activeYear === now.getFullYear() && activeMonth === now.getMonth();
 
-  const currentLangObj = SUPPORTED_LANGUAGES.find(l => l.code === lang) || SUPPORTED_LANGUAGES[0];
-
-  // Count work shifts per month for pickerYear so user sees which months have shifts
   const shiftsCountByMonth = useMemo(() => {
     const counts = new Array(12).fill(0);
     shifts.forEach(s => {
@@ -79,222 +76,208 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-30 w-full bg-[#090d16]/95 backdrop-blur-xl border-b border-slate-800/80">
-        <div className="max-w-lg w-full mx-auto px-4 py-2.5">
-          {/* Top row: Brand & Quick Action shortcuts */}
-          <div className="flex items-center justify-between mb-2">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center text-lg shadow-md shadow-emerald-500/20">
-                💰
-              </div>
-              <div>
-                <h1 className="text-sm sm:text-base font-bold tracking-tight text-white flex items-center gap-1.5 leading-none">
-                  ГдеМоиДеньги
-                  <span className="text-[9px] uppercase font-semibold tracking-wider px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                    PRO
-                  </span>
-                </h1>
-                <p className="text-[10px] text-slate-400 leading-tight mt-0.5">Табель & расчет смен</p>
-              </div>
+      {/* Ultra-compact 1-row transparent header on blue gradient */}
+      <header className="sticky top-0 z-30 w-full backdrop-blur-md bg-[#0D96F2]/80 border-b border-white/15">
+        <div className="max-w-lg w-full mx-auto px-4 h-14 flex items-center justify-between gap-2">
+          {/* Left: Compact Brand mark + Month/Year Pill */}
+          <div className="flex items-center gap-1.5 min-w-0">
+            <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white text-[#3B4BE8] items-center justify-center font-black text-sm sm:text-base shadow-sm shrink-0 ${
+              isCurrentMonth ? 'flex' : 'hidden min-[400px]:flex'
+            }`}>
+              ₽
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center bg-white/18 border border-white/25 rounded-full p-0.5 shadow-sm">
               <button
                 type="button"
-                onClick={onOpenQuickSetup}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition-all active:scale-95"
-                title="Быстрая настройка ставки, налога и графика"
+                onClick={() => {
+                  if (navigator.vibrate) navigator.vibrate(10);
+                  onPrevMonth();
+                }}
+                aria-label="Предыдущий месяц"
+                className="w-7 h-7 rounded-full flex items-center justify-center text-white hover:bg-white/20 active:scale-90 transition-all"
               >
-                <SlidersHorizontal size={13} className="text-emerald-400" />
-                <span>Настроить</span>
+                <ChevronLeft size={16} strokeWidth={2.5} />
               </button>
 
-              <button
-                type="button"
-                onClick={onOpenScheduleModal}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition-all active:scale-95"
-                title="Автозаполнение графика"
-              >
-                <Wand2 size={13} className="text-indigo-400" />
-                <span>График</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenLanguageModal}
-                className="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700/50 text-xs font-medium transition-all active:scale-95"
-                title="Выбор языка"
-              >
-                <span className="text-sm leading-none">{currentLangObj.flag}</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Month & Year Navigator Row */}
-          <div className="flex items-center justify-between gap-1.5 bg-slate-900/90 border border-slate-700/70 rounded-2xl p-1 shadow-inner">
-            <button
-              type="button"
-              onClick={() => {
-                if (navigator.vibrate) navigator.vibrate(10);
-                onPrevMonth();
-              }}
-              aria-label="Предыдущий месяц"
-              className="h-9 w-11 flex items-center justify-center rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 active:scale-90 transition-all shrink-0"
-            >
-              <ChevronLeft size={20} />
-            </button>
-
-            <div className="flex-1 flex items-center justify-center gap-1.5 min-w-0">
               <button
                 type="button"
                 onClick={openPicker}
-                className="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-slate-800/80 active:scale-95 transition-all text-white font-bold text-sm"
-                title="Нажмите, чтобы выбрать месяц и год"
+                className="px-2 h-7 flex items-center gap-1 text-white font-bold text-xs sm:text-sm rounded-full hover:bg-white/15 active:scale-95 transition-all whitespace-nowrap"
+                title="Выбрать месяц и год"
               >
-                <Calendar size={14} className="text-emerald-400 shrink-0" />
-                <span className="capitalize truncate">{monthLabel}</span>
-                <span className="text-emerald-300 font-mono">{activeYear}</span>
-                <ChevronDown size={14} className="text-slate-400 shrink-0" />
+                <span>{monthShortLabel}</span>
+                <span className="font-semibold opacity-95 tabular-nums">{activeYear}</span>
+                <ChevronDown size={13} className="opacity-80" />
               </button>
 
-              {!isCurrentMonth && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (navigator.vibrate) navigator.vibrate(10);
-                    onToday();
-                  }}
-                  className="text-[10px] font-bold text-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 px-2 py-1 rounded-lg active:scale-95 transition-all shrink-0"
-                >
-                  Сегодня
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => {
+                  if (navigator.vibrate) navigator.vibrate(10);
+                  onNextMonth();
+                }}
+                aria-label="Следующий месяц"
+                className="w-7 h-7 rounded-full flex items-center justify-center text-white hover:bg-white/20 active:scale-90 transition-all"
+              >
+                <ChevronRight size={16} strokeWidth={2.5} />
+              </button>
             </div>
+
+            {!isCurrentMonth && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (navigator.vibrate) navigator.vibrate(10);
+                  onToday();
+                }}
+                className="text-[10px] font-extrabold text-[#1E2436] bg-[#FACC15] px-2 py-1 rounded-full shadow-sm active:scale-95 transition-all shrink-0"
+              >
+                Сег.
+              </button>
+            )}
+          </div>
+
+          {/* Right: Alarm Bell & Quick Setup Icons */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                if (navigator.vibrate) navigator.vibrate(10);
+                onOpenAlarms();
+              }}
+              className="relative h-9 px-2.5 rounded-full bg-white/18 hover:bg-white/28 border border-white/25 text-white flex items-center gap-1 active:scale-95 transition-all"
+              title="Будильник и напоминания"
+            >
+              <Bell size={16} className={nextAlarm ? 'text-[#FACC15]' : 'text-white'} />
+              {nextAlarm && (
+                <span className="text-[11px] font-bold tabular-nums leading-none">
+                  {nextAlarm.alarm.time}
+                </span>
+              )}
+              {nextAlarm && (
+                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#FACC15] border-2 border-[#0D96F2]" />
+              )}
+            </button>
 
             <button
               type="button"
               onClick={() => {
                 if (navigator.vibrate) navigator.vibrate(10);
-                onNextMonth();
+                onOpenQuickSetup();
               }}
-              aria-label="Следующий месяц"
-              className="h-9 w-11 flex items-center justify-center rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 active:scale-90 transition-all shrink-0"
+              className="w-9 h-9 rounded-full bg-white/18 hover:bg-white/28 border border-white/25 text-white flex items-center justify-center active:scale-95 transition-all"
+              title="Быстрая настройка"
             >
-              <ChevronRight size={20} />
+              <SlidersHorizontal size={16} />
             </button>
           </div>
         </div>
       </header>
 
-      {/* Month & Year Picker Modal */}
+      {/* Crisp White Month & Year Picker Modal */}
       {isPickerOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1437]/60 backdrop-blur-sm animate-fadeIn"
           onClick={() => setIsPickerOpen(false)}
         >
           <div
-            className="w-full max-w-sm bg-[#0e1626] border border-slate-700/80 rounded-3xl p-5 shadow-2xl"
+            className="w-full max-w-sm bg-white rounded-[26px] overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-xl bg-emerald-500/20 text-emerald-400">
-                  <Calendar size={18} />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-white">Выбор месяца и года</h3>
-                  <p className="text-[11px] text-slate-400">Нажмите на нужный год и месяц</p>
-                </div>
+            {/* Blue Header matching reference calendar */}
+            <div className="bg-gradient-to-r from-[#2D6CF6] to-[#4B42E0] px-5 py-4 text-white flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-extrabold">Месяц и год</h3>
+                <p className="text-[11px] text-white/80">Выберите период табеля</p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsPickerOpen(false)}
-                className="p-1.5 rounded-full bg-slate-800 text-slate-400 hover:text-white"
+                className="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center"
               >
                 <X size={16} />
               </button>
             </div>
 
-            {/* Year Stepper */}
-            <div className="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-2xl p-1.5 mb-2.5">
-              <button
-                type="button"
-                onClick={() => setPickerYear(y => y - 1)}
-                className="w-10 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center active:scale-90 transition-all"
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <span className="text-lg font-extrabold font-mono text-white tracking-wider">
-                {pickerYear}
-              </span>
-              <button
-                type="button"
-                onClick={() => setPickerYear(y => y + 1)}
-                className="w-10 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center active:scale-90 transition-all"
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
-
-            {/* Quick Year Chips */}
-            <div className="grid grid-cols-5 gap-1.5 mb-4">
-              {quickYears.map(yr => (
+            <div className="p-4">
+              {/* Year Stepper */}
+              <div className="flex items-center justify-between bg-[#F1F5F9] rounded-2xl p-1.5 mb-2.5">
                 <button
                   type="button"
-                  key={yr}
-                  onClick={() => setPickerYear(yr)}
-                  className={`py-1.5 rounded-xl text-xs font-mono font-bold transition-all ${
-                    pickerYear === yr
-                      ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
-                      : 'bg-slate-900/70 text-slate-400 hover:text-white border border-slate-800'
-                  }`}
+                  onClick={() => setPickerYear(y => y - 1)}
+                  className="w-10 h-9 rounded-xl bg-white text-[#3B4BE8] shadow-sm flex items-center justify-center active:scale-90 transition-all"
                 >
-                  {yr}
+                  <ChevronLeft size={18} strokeWidth={2.5} />
                 </button>
-              ))}
-            </div>
+                <span className="text-lg font-extrabold text-[#1E2436] tabular-nums">
+                  {pickerYear}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setPickerYear(y => y + 1)}
+                  className="w-10 h-9 rounded-xl bg-white text-[#3B4BE8] shadow-sm flex items-center justify-center active:scale-90 transition-all"
+                >
+                  <ChevronRight size={18} strokeWidth={2.5} />
+                </button>
+              </div>
 
-            {/* 12 Months Grid */}
-            <div className="grid grid-cols-3 gap-2 mb-4">
-              {monthNames.map((mName, idx) => {
-                const isSelected = pickerYear === activeYear && idx === activeMonth;
-                const isTodayMonth = pickerYear === now.getFullYear() && idx === now.getMonth();
-                const count = shiftsCountByMonth[idx];
-
-                return (
+              {/* Quick Year Chips */}
+              <div className="grid grid-cols-5 gap-1.5 mb-3.5">
+                {quickYears.map(yr => (
                   <button
                     type="button"
-                    key={idx}
-                    onClick={() => handlePickMonth(idx)}
-                    className={`relative py-2.5 px-2 rounded-2xl border text-center transition-all active:scale-95 ${
-                      isSelected
-                        ? 'bg-gradient-to-br from-emerald-500 to-teal-500 border-emerald-400 text-slate-950 font-extrabold shadow-lg shadow-emerald-500/25'
-                        : isTodayMonth
-                        ? 'bg-slate-800/90 border-emerald-500/50 text-emerald-300 font-bold'
-                        : 'bg-slate-900/70 border-slate-800 text-slate-200 hover:border-slate-600 hover:bg-slate-800/80 font-semibold'
+                    key={yr}
+                    onClick={() => setPickerYear(yr)}
+                    className={`py-1.5 rounded-xl text-xs font-bold tabular-nums transition-all ${
+                      pickerYear === yr
+                        ? 'bg-[#4A56E8] text-white shadow-sm'
+                        : 'bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0]'
                     }`}
                   >
-                    <div className="text-xs">{lang === 'ru' ? mName : MONTH_SHORT_RU[idx] || mName.slice(0, 3)}</div>
-                    <div className={`text-[10px] mt-0.5 font-mono ${isSelected ? 'text-slate-900/80' : 'text-slate-400'}`}>
-                      {count > 0 ? `${count} см.` : isTodayMonth ? 'текущий' : '—'}
-                    </div>
+                    {yr}
                   </button>
-                );
-              })}
-            </div>
+                ))}
+              </div>
 
-            {/* Footer Quick Today Button */}
-            <div className="flex gap-2">
+              {/* 12 Months Grid */}
+              <div className="grid grid-cols-3 gap-2 mb-4">
+                {monthNames.map((mName, idx) => {
+                  const isSelected = pickerYear === activeYear && idx === activeMonth;
+                  const isTodayMonth = pickerYear === now.getFullYear() && idx === now.getMonth();
+                  const count = shiftsCountByMonth[idx];
+
+                  return (
+                    <button
+                      type="button"
+                      key={idx}
+                      onClick={() => handlePickMonth(idx)}
+                      className={`py-2.5 px-2 rounded-2xl border text-center transition-all active:scale-95 ${
+                        isSelected
+                          ? 'bg-[#FACC15] border-[#EAB308] text-[#1E2436] font-extrabold shadow-md'
+                          : isTodayMonth
+                          ? 'bg-[#EEF2FF] border-[#4A56E8]/40 text-[#3B4BE8] font-bold'
+                          : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#334155] hover:border-[#94A3B8] font-semibold'
+                      }`}
+                    >
+                      <div className="text-xs">{lang === 'ru' ? mName : MONTH_SHORT_RU[idx] || mName.slice(0, 3)}</div>
+                      <div className={`text-[10px] mt-0.5 tabular-nums ${isSelected ? 'text-[#1E2436]/75' : 'text-[#64748B]'}`}>
+                        {count > 0 ? `${count} см.` : isTodayMonth ? 'текущий' : '—'}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
               <button
                 type="button"
                 onClick={() => {
                   onToday();
                   setIsPickerOpen(false);
                 }}
-                className="flex-1 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-bold transition-all active:scale-95"
+                className="w-full py-2.5 rounded-2xl btn-indigo text-xs font-bold"
               >
-                Перейти в сегодня ({MONTH_SHORT_RU[now.getMonth()]} {now.getFullYear()})
+                Перейти в текущий ({MONTH_SHORT_RU[now.getMonth()]} {now.getFullYear()})
               </button>
             </div>
           </div>

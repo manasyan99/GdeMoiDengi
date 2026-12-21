@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
-import { FileSpreadsheet, Send, Copy, Check, ShieldCheck, Printer } from 'lucide-react';
+import { FileSpreadsheet, Send, Copy, Check, ShieldCheck } from 'lucide-react';
 import { Shift, UserSettings, Employee } from '../types/shift';
-import { calculateMonthTotals, formatCurrency } from '../services/calculator';
 import { exportTimesheetToExcel, generateBossReportText } from '../services/excelExport';
-import { t } from '../i18n/languages';
 
 interface ReportsViewProps {
   currentDate: Date;
@@ -23,14 +21,12 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
   shifts,
   settings,
   employee,
-  lang,
 }) => {
   const [copied, setCopied] = useState(false);
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
   const monthName = MONTH_NAMES_RU[month];
 
-  const totals = calculateMonthTotals(year, month, shifts, settings);
   const reportText = generateBossReportText(year, month, shifts, settings, employee);
 
   const handleCopyReport = () => {
@@ -46,80 +42,73 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
   };
 
   return (
-    <div className="space-y-4 mb-8">
+    <div className="space-y-3.5 pb-4">
       {/* Excel Export Card */}
-      <div className="rounded-3xl bg-gradient-to-r from-emerald-950/80 via-slate-900 to-teal-950/80 border border-emerald-500/30 p-5 shadow-xl">
-        <div className="flex items-center gap-2.5 mb-2">
-          <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400">
+      <div className="bank-card p-5">
+        <div className="flex items-center gap-3 mb-2.5">
+          <div className="w-11 h-11 rounded-full bg-[#ECFDF5] text-[#059669] flex items-center justify-center shrink-0">
             <FileSpreadsheet size={22} />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-white">Выгрузка табеля в Excel</h3>
-            <p className="text-[11px] text-slate-400">Готовый профессиональный файл .xlsx со всеми формулами</p>
+            <h3 className="text-sm font-extrabold text-[#1E2436]">Выгрузка в Excel (.xlsx)</h3>
+            <p className="text-[11px] text-[#64748B]">Детальный табель за {monthName} {year}</p>
           </div>
         </div>
 
-        <p className="text-xs text-slate-300 my-3 leading-relaxed">
-          Таблица содержит детальный поминутный/почасовой табель за <b>{monthName} {year}</b> с расчетом переработок, ночных часов, праздничных коэффициентов, чаевых и налогов.
+        <p className="text-xs text-[#475569] mb-4 leading-relaxed">
+          Включает часы, ночные, переработки, праздники ×2, чаевые, налог и итоговую сумму на руки.
         </p>
 
         <button
+          type="button"
           onClick={handleExportExcel}
-          className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/20 hover:from-emerald-400 hover:to-teal-300 active:scale-98 transition-all flex items-center justify-center gap-2"
+          className="w-full py-3 px-4 rounded-full btn-yellow text-xs uppercase tracking-wider flex items-center justify-center gap-2"
         >
           <FileSpreadsheet size={16} />
-          <span>{t('exportExcel', lang)}</span>
+          <span>СКАЧАТЬ ТАБЕЛЬ EXCEL</span>
         </button>
       </div>
 
-      {/* Report for Boss Card */}
-      <div className="rounded-3xl bg-slate-900/80 border border-slate-800 p-5">
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-indigo-500/20 text-indigo-400">
-              <Send size={18} />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-white">{t('reportForBoss', lang)}</h3>
-              <p className="text-[11px] text-slate-400">Готовое сообщение для отправки в Telegram или WhatsApp</p>
-            </div>
+      {/* Report for Boss */}
+      <div className="bank-card p-5">
+        <div className="flex items-center gap-3 mb-3">
+          <div className="w-11 h-11 rounded-full bg-[#EEF2FF] text-[#3B4BE8] flex items-center justify-center shrink-0">
+            <Send size={18} />
+          </div>
+          <div>
+            <h3 className="text-sm font-extrabold text-[#1E2436]">Отчёт для начальника</h3>
+            <p className="text-[11px] text-[#64748B]">Готовое сообщение для Telegram / WhatsApp</p>
           </div>
         </div>
 
-        {/* Message preview box */}
-        <div className="bg-slate-950/80 rounded-2xl p-4 border border-slate-800/80 font-mono text-xs text-slate-300 whitespace-pre-wrap leading-relaxed select-text mb-4">
+        <div className="bg-[#F8FAFC] rounded-2xl p-3.5 border border-[#E2E8F0] font-mono text-[11px] text-[#334155] whitespace-pre-wrap leading-relaxed select-text mb-3.5">
           {reportText}
         </div>
 
-        {/* Copy Button */}
         <button
+          type="button"
           onClick={handleCopyReport}
-          className={`w-full py-3 px-4 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-98 shadow-md ${
-            copied
-              ? 'bg-emerald-500 text-slate-950 shadow-emerald-500/20'
-              : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-indigo-600/20'
+          className={`w-full py-3 px-4 rounded-full text-xs uppercase tracking-wider font-extrabold flex items-center justify-center gap-2 transition-all active:scale-95 ${
+            copied ? 'bg-[#10B981] text-white shadow-md' : 'btn-indigo'
           }`}
         >
           {copied ? (
             <>
               <Check size={16} />
-              <span>{t('copied', lang)}</span>
+              <span>СКОПИРОВАНО!</span>
             </>
           ) : (
             <>
               <Copy size={16} />
-              <span>{t('copyReport', lang)}</span>
+              <span>СКОПИРОВАТЬ ОТЧЁТ</span>
             </>
           )}
         </button>
       </div>
 
-      {/* Privacy info banner */}
-      <div className="p-4 rounded-2xl bg-slate-900/40 border border-slate-800/60 flex items-start gap-2.5 text-xs text-slate-400">
-        <ShieldCheck size={18} className="text-emerald-400 shrink-0 mt-0.5" />
-        <p className="leading-relaxed">
-          {t('privacyNote', lang)}
-        </p>
+      <div className="rounded-2xl bg-white/15 border border-white/25 backdrop-blur-md p-3.5 flex items-start gap-2.5 text-[11px] text-white">
+        <ShieldCheck size={18} className="text-[#FACC15] shrink-0 mt-0.5" />
+        <span>Все данные хранятся только у вас на телефоне — без рекламы и регистрации.</span>
       </div>
     </div>
   );

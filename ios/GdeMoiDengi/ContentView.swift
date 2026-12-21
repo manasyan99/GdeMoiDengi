@@ -9,7 +9,7 @@ import WebKit
 struct ContentView: View {
     var body: some View {
         ZStack {
-            Color(red: 9/255, green: 13/255, blue: 22/255)
+            Color(red: 13/255, green: 150/255, blue: 242/255)
                 .edgesIgnoringSafeArea(.all)
             
             WebViewContainer()
@@ -28,7 +28,7 @@ struct WebViewContainer: UIViewRepresentable {
         configuration.allowsInlineMediaPlayback = true
         
         let webView = WKWebView(frame: .zero, configuration: configuration)
-        webView.backgroundColor = UIColor(red: 9/255, green: 13/255, blue: 22/255, alpha: 1.0)
+        webView.backgroundColor = UIColor(red: 13/255, green: 150/255, blue: 242/255, alpha: 1.0)
         webView.isOpaque = false
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.scrollView.bounces = false

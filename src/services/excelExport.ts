@@ -1,6 +1,6 @@
 import * as XLSX from 'xlsx';
 import { Shift, UserSettings, Employee } from '../types/shift';
-import { calculateShiftEarnings, calculateMonthTotals } from './calculator';
+import { calculateShiftEarnings, calculateMonthTotals, getTaxPercentage } from './calculator';
 import { getYearMonthFromDateStr, parseLocalDate } from '../utils/date';
 
 const MONTH_NAMES_RU = [
@@ -112,7 +112,7 @@ export function exportTimesheetToExcel(
     sumTips,
     sumTax,
     sumNet,
-    `Налог: ${settings.taxType} | Валюта: ${settings.currency}`,
+    `Налог: ${getTaxPercentage(settings)}% | Валюта: ${settings.currency}`,
   ]);
 
   // Create worksheet
@@ -213,7 +213,7 @@ ${employeeHeader}Направляю табель учёта смен за ${mont
 ${totals.nightHours > 0 ? `• В том числе ночных часов: ${totals.nightHours} ч.\n` : ''}${totals.overtimeHours > 0 ? `• Сверхурочные переработки: ${totals.overtimeHours} ч.\n` : ''}${totals.holidayShiftsCount > 0 ? `• Праздничные смены (×2): ${totals.holidayShiftsCount}\n` : ''}
 💰 Финансовый итог:
 • Начислено (до вычетов): ${totals.grossEarned.toLocaleString('ru-RU')} ${settings.currency}
-• Налог (${settings.taxType}): ${totals.taxAmount.toLocaleString('ru-RU')} ${settings.currency}
+• Налог (${getTaxPercentage(settings)}%): ${totals.taxAmount.toLocaleString('ru-RU')} ${settings.currency}
 • К выплате на руки: ${totals.netEarned.toLocaleString('ru-RU')} ${settings.currency}
 ${totals.plannedShifts > 0 ? `• Ожидается до конца месяца: ${totals.forecastNetTotal.toLocaleString('ru-RU')} ${settings.currency}\n` : ''}
 Сформировано через приложение «ГдеМоиДеньги».`;

@@ -1,8 +1,8 @@
 # 💰 ГдеМоиДеньги (WhereIsMyMoney)
 
-[![Live Demo](https://img.shields.io/badge/🌐_Открыть_онлайн-GitHub_Pages-10b981?style=for-the-badge)](https://manasyan99.github.io/GdeMoiDengi/)
-[![Android APK](https://img.shields.io/badge/🤖_Скачать-Android_APK-34d399?style=for-the-badge)](https://github.com/manasyan99/GdeMoiDengi/releases/download/v1.0.0/GdeMoiDengi.apk)
-[![iOS App](https://img.shields.io/badge/🍏_Установить-iPhone_/_iPad-0ea5e9?style=for-the-badge)](https://github.com/manasyan99/GdeMoiDengi/releases/tag/v1.0.0)
+[![Live Demo](https://img.shields.io/badge/🌐_Открыть_онлайн-GitHub_Pages-0D96F2?style=for-the-badge)](https://manasyan99.github.io/GdeMoiDengi/)
+[![Android APK](https://img.shields.io/badge/🤖_Скачать-Android_APK_v1.1.0-FACC15?style=for-the-badge&logoColor=1E2436)](https://github.com/manasyan99/GdeMoiDengi/releases/download/v1.1.0/GdeMoiDengi.apk)
+[![iOS App](https://img.shields.io/badge/🍏_Установить-iPhone_/_iPad-4B42E0?style=for-the-badge)](https://github.com/manasyan99/GdeMoiDengi/releases/tag/v1.1.0)
 
 Мобильное приложение для всех, кто работает сменами. Отмечаешь смену одним касанием — оно само считает, сколько ты заработал за месяц **на руки**.
 
@@ -10,58 +10,39 @@
 
 ---
 
-## 📱 Скриншоты
+## 📱 Скриншот (v1.1.0)
 
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <img src="docs/screenshots/dashboard.jpg" alt="Главный экран — Зарплата месяца" width="260" />
-      <br />
-      <b>💰 Зарплата месяца</b>
-      <br />
-      <sub>Факт на руки, прогноз, аванс 1–15, остаток 16–31 и цель</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/screenshots/calendar.jpg" alt="Интерактивный календарь смен" width="260" />
-      <br />
-      <b>📅 Календарь в 1 касание</b>
-      <br />
-      <sub>Быстрая разметка по дням, выбор месяца/года, графики 2/2, 3/3, 5/2</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/screenshots/stats.jpg" alt="Годовая статистика и экспорт в Excel" width="260" />
-      <br />
-      <b>📊 Статистика и Excel</b>
-      <br />
-      <sub>Доход по 12 месяцам, чаевые, выгрузка .xlsx и отчёт начальнику</sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/screenshots/dashboard.jpg" alt="ГдеМоиДеньги v1.1.0 — главный экран, будильник и календарь" width="300" />
+  <br />
+  <b>💰 Зарплата месяца · ⏰ Будильник смен · 📅 Календарь в 1 касание</b>
+</p>
 
 ---
 
 ## ✨ Возможности
 
-- **Гибкая оплата:** посменная, почасовая или фиксированный оклад.
-- **Модуль «Зарплата месяца»:** факт на руки, прогноз к концу месяца, разбивка на **Аванс (1–15)** и **Окончательный расчёт (16–31)**, прогресс к финансовой цели.
-- **Интерактивный календарь:**
-  - Выбор любого **месяца и года** в 1 клик.
-  - Нажатие на **каждый день отдельно** (полное редактирование или **режим быстрой разметки в 1 касание**: День, Ночь, Сутки 24ч, Подработка, Выходной, Отпуск, Больничный).
-- **Быстрая настройка:** ставка, часы, валюта, налог (0%, 4%, 6%, 13% НДФЛ или свой %), ночные доплаты (+20%..+50%), переработки (×1.5 / ×2) и праздники ×2.
-- **Генератор графиков:** 2/2, 3/3, 5/2 (Пн–Пт), 1/3, 1/2, 4/2 или свой цикл — заполнение на **1, 3 или 12 месяцев** за секунду.
-- **Несколько сотрудников:** добавление, редактирование, персональные ставки и командный календарь.
-- **Отчёты и экспорт:** выгрузка табеля в **Excel (`.xlsx`)** и готовый отчёт для начальника в Telegram / WhatsApp.
-- **30 языков, 100% офлайн:** локальное хранение + резервное копирование и восстановление JSON.
+- **Новый яркий дизайн (v1.1.0):** сине-индиговый градиент, белые карточки с тенями, золотые акценты и сверхкомпактная однострочная шапка.
+- **Умный будильник и напоминания:**
+  - Автоподстройка под график (отдельно для дневных/суточных и ночных смен — **не звенит в выходные и отпуск**).
+  - Ежедневное напоминание **«Отметить смену»**, произвольные будильники, мелодии, вибрация и отсрочка (*Snooze*).
+  - **Android APK:** фоновые будильники через системный `AlarmManager`.
+  - **iPhone / Safari:** экспорт всех сигналов на 30 дней в системный календарь (`.ics`).
+- **Интерактивный календарь:** выбор любого **месяца и года**, нажатие на **каждый день отдельно**, режим быстрой разметки в 1 касание (*День, Ночь, 24ч, Подработка, Вых, Отп., Больн., Стереть*).
+- **Гибкая оплата и налоги:** посменная / почасовая / оклад, ночные (+20%..+50%), переработки (×1.5 / ×2), праздники ×2, чаевые, премии, налог (0%, 4%, 6%, 13% или свой %).
+- **Генератор графиков:** 2/2, 3/3, 5/2 (Пн–Пт), 1/3, 1/2, 4/2 или свой цикл — заполнение на **1, 3 или 12 месяцев**.
+- **Несколько сотрудников:** переключение, добавление и редактирование прямо из шторки профиля.
+- **Отчёты и экспорт:** табель в **Excel (`.xlsx`)** и готовый отчёт для начальника в Telegram / WhatsApp.
 
 ---
 
-## 📲 Установка и запуск
+## 📲 Установка (v1.1.0 · сборка 2)
 
 - **🌐 Веб-версия (PWA):** [manasyan99.github.io/GdeMoiDengi](https://manasyan99.github.io/GdeMoiDengi/)
-- **🤖 Android APK:** [Скачать `GdeMoiDengi.apk`](https://github.com/manasyan99/GdeMoiDengi/releases/download/v1.0.0/GdeMoiDengi.apk)
+- **🤖 Android APK:** [Скачать `GdeMoiDengi.apk`](https://github.com/manasyan99/GdeMoiDengi/releases/download/v1.1.0/GdeMoiDengi.apk)
 - **🍏 iOS (iPhone / iPad):**
-  - В 1 клик через Safari: [Скачать профиль `GdeMoiDengi.mobileconfig`](https://github.com/manasyan99/GdeMoiDengi/releases/download/v1.0.0/GdeMoiDengi.mobileconfig)
-  - Через AltStore / Sideloadly / TrollStore: [Скачать `GdeMoiDengi.ipa`](https://github.com/manasyan99/GdeMoiDengi/releases/download/v1.0.0/GdeMoiDengi.ipa)
+  - В 1 клик через Safari: [Скачать `GdeMoiDengi.mobileconfig`](https://github.com/manasyan99/GdeMoiDengi/releases/download/v1.1.0/GdeMoiDengi.mobileconfig)
+  - Через AltStore / Sideloadly / TrollStore: [Скачать `GdeMoiDengi.ipa`](https://github.com/manasyan99/GdeMoiDengi/releases/download/v1.1.0/GdeMoiDengi.ipa)
 
 ---
 
@@ -70,17 +51,5 @@
 ```bash
 npm install
 npm run dev
-```
-
-Сборка продакшн-версии:
-
-```bash
 npm run build
 ```
-
-## 📂 Структура проекта
-
-- `src/` — исходный код веб-приложения (React 18 + TypeScript + Vite + Tailwind CSS)
-- `android/` — нативный Android WebView-проект и скрипт сборки APK
-- `ios/` — нативный iOS Xcode-проект (SwiftUI + WKWebView)
-- `docs/screenshots/` — скриншоты интерфейса приложения

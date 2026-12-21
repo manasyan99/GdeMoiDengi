@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { X, Sun, Moon, Clock, Sparkles, Check, Trash2, HeartPulse, Palmtree, Coffee, Flame, Calendar } from 'lucide-react';
+import { X, Sun, Moon, Clock, Sparkles, Check, Trash2, HeartPulse, Palmtree, Coffee, Flame, Calendar, type LucideIcon } from 'lucide-react';
 import { Shift, ShiftType, UserSettings } from '../types/shift';
 import { calculateShiftEarnings, formatCurrency } from '../services/calculator';
-import { t } from '../i18n/languages';
 import { getLocalDateStr, formatDateRu } from '../utils/date';
 
 interface QuickShiftModalProps {
@@ -10,7 +9,7 @@ interface QuickShiftModalProps {
   onClose: () => void;
   onSaveShift: (shift: Shift) => void;
   onDeleteShift?: (shiftId: string) => void;
-  initialDate: string; // YYYY-MM-DD
+  initialDate: string;
   existingShift?: Shift;
   settings: UserSettings;
   lang: string;
@@ -24,7 +23,6 @@ export const QuickShiftModal: React.FC<QuickShiftModalProps> = ({
   initialDate,
   existingShift,
   settings,
-  lang,
 }) => {
   const [date, setDate] = useState(initialDate);
   const [type, setType] = useState<ShiftType>('day');
@@ -87,14 +85,14 @@ export const QuickShiftModal: React.FC<QuickShiftModalProps> = ({
 
   const preview = calculateShiftEarnings(currentShiftState, settings);
 
-  const shiftTypes: { id: ShiftType; label: string; icon: any; color: string }[] = [
-    { id: 'day', label: 'Дневная', icon: Sun, color: 'text-amber-400 bg-amber-500/15 border-amber-500/30' },
-    { id: 'night', label: 'Ночная', icon: Moon, color: 'text-indigo-400 bg-indigo-500/15 border-indigo-500/30' },
-    { id: 'daily_24', label: 'Сутки (24ч)', icon: Clock, color: 'text-purple-400 bg-purple-500/15 border-purple-500/30' },
-    { id: 'part_time', label: 'Подработка', icon: Sparkles, color: 'text-sky-400 bg-sky-500/15 border-sky-500/30' },
-    { id: 'day_off', label: 'Выходной', icon: Coffee, color: 'text-slate-300 bg-slate-500/20 border-slate-400/40' },
-    { id: 'sick', label: 'Больничный', icon: HeartPulse, color: 'text-red-400 bg-red-500/15 border-red-500/30' },
-    { id: 'vacation', label: 'Отпуск', icon: Palmtree, color: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' },
+  const shiftTypes: { id: ShiftType; label: string; icon: LucideIcon; activeStyle: string }[] = [
+    { id: 'day', label: 'Дневная', icon: Sun, activeStyle: 'bg-[#FACC15] border-[#EAB308] text-[#1E2436]' },
+    { id: 'night', label: 'Ночная', icon: Moon, activeStyle: 'bg-[#3B4BE8] border-[#3B4BE8] text-white' },
+    { id: 'daily_24', label: 'Сутки 24ч', icon: Clock, activeStyle: 'bg-[#7C3AED] border-[#7C3AED] text-white' },
+    { id: 'part_time', label: 'Подработка', icon: Sparkles, activeStyle: 'bg-[#0EA5E9] border-[#0EA5E9] text-white' },
+    { id: 'day_off', label: 'Выходной', icon: Coffee, activeStyle: 'bg-[#64748B] border-[#64748B] text-white' },
+    { id: 'sick', label: 'Больнич.', icon: HeartPulse, activeStyle: 'bg-[#EF4444] border-[#EF4444] text-white' },
+    { id: 'vacation', label: 'Отпуск', icon: Palmtree, activeStyle: 'bg-[#10B981] border-[#10B981] text-white' },
   ];
 
   const handleSelectType = (selectedType: ShiftType) => {
@@ -139,30 +137,30 @@ export const QuickShiftModal: React.FC<QuickShiftModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#0B1437]/60 backdrop-blur-sm animate-fadeIn"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg bg-[#0e1626] border-t sm:border border-slate-700/80 rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] overflow-y-auto smooth-scroll shadow-2xl"
+        className="w-full max-w-lg bg-white rounded-t-[28px] sm:rounded-[28px] overflow-hidden max-h-[92vh] overflow-y-auto smooth-scroll shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header with editable Date */}
-        <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-800">
+        {/* Blue Header */}
+        <div className="bg-gradient-to-r from-[#2D6CF6] to-[#4B42E0] px-5 py-4 text-white flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
-              {existingShift ? t('editShift', lang) : t('addShift', lang)}
+            <h3 className="text-base font-extrabold">
+              {existingShift ? 'Редактировать смену' : 'Новая смена'}
             </h3>
             <div className="flex items-center gap-2 mt-1">
-              <span className="text-xs font-semibold text-emerald-400">{formatDateRu(date)}</span>
-              <label className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] text-slate-300 cursor-pointer hover:border-emerald-500/50">
-                <Calendar size={11} className="text-slate-400" />
+              <span className="text-xs font-bold text-[#FACC15]">{formatDateRu(date)}</span>
+              <label className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/20 text-[11px] text-white cursor-pointer">
+                <Calendar size={11} />
                 <input
                   type="date"
                   value={date}
                   onChange={(e) => {
                     if (e.target.value) setDate(e.target.value);
                   }}
-                  className="bg-transparent text-slate-200 text-[11px] font-mono focus:outline-none w-[104px]"
+                  className="bg-transparent text-white text-[11px] font-bold focus:outline-none w-[98px]"
                 />
               </label>
             </div>
@@ -170,274 +168,256 @@ export const QuickShiftModal: React.FC<QuickShiftModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full bg-slate-800 text-slate-400 hover:text-white shrink-0"
+            className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0"
           >
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
 
-        {/* Live Preview Earnings Banner */}
-        {isWork && (
-          <div className="my-3 p-3 rounded-2xl bg-gradient-to-r from-emerald-950/60 to-slate-900 border border-emerald-500/30 flex items-center justify-between">
-            <div>
-              <span className="text-[11px] text-emerald-300 font-medium block">За эту смену на руки:</span>
-              <span className="text-xl font-bold text-emerald-400 font-mono">
-                {formatCurrency(preview.netTotal, settings.currency)}
-              </span>
+        <div className="p-4 sm:p-5 space-y-3">
+          {/* Live Preview Banner */}
+          {isWork && (
+            <div className="p-3.5 rounded-2xl bg-[#EEF2FF] border border-[#4A56E8]/25 flex items-center justify-between">
+              <div>
+                <span className="text-[11px] font-bold text-[#3B4BE8] block">За смену на руки</span>
+                <span className="text-2xl font-black text-[#1E2436] tabular-nums">
+                  {formatCurrency(preview.netTotal, settings.currency)}
+                </span>
+              </div>
+              <div className="text-right text-[11px] font-semibold text-[#475569]">
+                <div>База: {formatCurrency(preview.basePay, settings.currency)}</div>
+                {preview.tips > 0 && <div className="text-[#B45309]">Чаевые: +{preview.tips}</div>}
+                {preview.bonus > 0 && <div className="text-[#059669]">Премия: +{preview.bonus}</div>}
+                {preview.holidayPay > 0 && <div className="text-[#DC2626]">Праздник: +{preview.holidayPay}</div>}
+              </div>
             </div>
-            <div className="text-right text-[11px] text-slate-400">
-              <div>База: {formatCurrency(preview.basePay, settings.currency)}</div>
-              {preview.tips > 0 && <div className="text-amber-400 font-medium">Чаевые: +{preview.tips}</div>}
-              {preview.bonus > 0 && <div className="text-emerald-400 font-medium">Премия: +{preview.bonus}</div>}
-              {preview.holidayPay > 0 && <div className="text-rose-400 font-medium">Праздник: +{preview.holidayPay}</div>}
+          )}
+
+          {/* Shift Types */}
+          <div>
+            <label className="text-xs font-bold text-[#334155] mb-1.5 block">Тип смены</label>
+            <div className="grid grid-cols-4 gap-1.5">
+              {shiftTypes.map(st => {
+                const Icon = st.icon;
+                const isSelected = type === st.id;
+                return (
+                  <button
+                    type="button"
+                    key={st.id}
+                    onClick={() => handleSelectType(st.id)}
+                    className={`flex flex-col items-center justify-center py-2 px-1 rounded-2xl border-2 text-[10px] font-bold transition-all active:scale-95 ${
+                      isSelected
+                        ? `${st.activeStyle} shadow-sm`
+                        : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#475569]'
+                    }`}
+                  >
+                    <Icon size={16} className="mb-0.5" />
+                    <span>{st.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
-        )}
 
-        {/* Shift Type Pills */}
-        <div className="my-3">
-          <label className="text-xs font-semibold text-slate-300 mb-2 block">Тип смены</label>
-          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-            {shiftTypes.map(st => {
-              const Icon = st.icon;
-              const isSelected = type === st.id;
-              return (
+          {isWork && (
+            <>
+              {/* Status Toggle */}
+              <div className="grid grid-cols-2 gap-1.5 bg-[#F1F5F9] p-1 rounded-full">
                 <button
                   type="button"
-                  key={st.id}
-                  onClick={() => handleSelectType(st.id)}
-                  className={`flex flex-col items-center justify-center p-2.5 rounded-xl border text-xs font-medium transition-all active:scale-95 ${
-                    isSelected
-                      ? `${st.color} ring-2 ring-emerald-500/50 shadow-md`
-                      : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200'
+                  onClick={() => setIsCompleted(true)}
+                  className={`py-2 rounded-full text-xs font-bold flex items-center justify-center gap-1 transition-all ${
+                    isCompleted ? 'bg-[#4A56E8] text-white shadow-sm' : 'text-[#64748B]'
                   }`}
                 >
-                  <Icon size={18} className="mb-1" />
-                  <span className="text-[11px]">{st.label}</span>
+                  <Check size={13} />
+                  <span>Отработана</span>
                 </button>
-              );
-            })}
-          </div>
-        </div>
+                <button
+                  type="button"
+                  onClick={() => setIsCompleted(false)}
+                  className={`py-2 rounded-full text-xs font-bold flex items-center justify-center gap-1 transition-all ${
+                    !isCompleted ? 'bg-[#FACC15] text-[#1E2436] shadow-sm' : 'text-[#64748B]'
+                  }`}
+                >
+                  <Clock size={13} />
+                  <span>По плану</span>
+                </button>
+              </div>
 
-        {isWork && (
-          <>
-            {/* Status Toggle: Worked vs Planned */}
-            <div className="grid grid-cols-2 gap-2 mb-3">
-              <button
-                type="button"
-                onClick={() => setIsCompleted(true)}
-                className={`py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
-                  isCompleted
-                    ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
-                    : 'bg-slate-900/60 border-slate-800 text-slate-400'
-                }`}
-              >
-                <Check size={14} />
-                <span>Отработана (факт)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsCompleted(false)}
-                className={`py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
-                  !isCompleted
-                    ? 'bg-indigo-500/20 border-indigo-400 text-indigo-200'
-                    : 'bg-slate-900/60 border-slate-800 text-slate-400'
-                }`}
-              >
-                <Clock size={14} />
-                <span>По плану (прогноз)</span>
-              </button>
-            </div>
+              {/* Hours & Overtime */}
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="bg-[#F8FAFC] p-2.5 rounded-2xl border border-[#E2E8F0]">
+                  <span className="text-[11px] font-bold text-[#64748B] block mb-1">Отработано часов</span>
+                  <div className="flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => setHoursWorked(Math.max(1, hoursWorked - 1))}
+                      className="w-8 h-8 rounded-full bg-white border border-[#CBD5E1] text-[#1E2436] font-black active:scale-90"
+                    >
+                      −
+                    </button>
+                    <span className="text-lg font-black tabular-nums text-[#1E2436]">{hoursWorked}ч</span>
+                    <button
+                      type="button"
+                      onClick={() => setHoursWorked(hoursWorked + 1)}
+                      className="w-8 h-8 rounded-full bg-[#4A56E8] text-white font-black active:scale-90"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
 
-            {/* Hours & Overtime Controls */}
-            <div className="grid grid-cols-2 gap-2.5 mb-2.5">
-              <div className="bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
-                <span className="text-[11px] text-slate-400 block mb-1.5 font-medium">Отработано часов</span>
-                <div className="flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() => setHoursWorked(Math.max(1, hoursWorked - 1))}
-                    className="w-8 h-8 rounded-lg bg-slate-800 text-slate-200 font-bold hover:bg-slate-700 active:scale-95"
-                  >
-                    -
-                  </button>
-                  <span className="text-lg font-bold font-mono text-white">{hoursWorked} ч</span>
-                  <button
-                    type="button"
-                    onClick={() => setHoursWorked(hoursWorked + 1)}
-                    className="w-8 h-8 rounded-lg bg-slate-800 text-slate-200 font-bold hover:bg-slate-700 active:scale-95"
-                  >
-                    +
-                  </button>
+                <div className="bg-[#F8FAFC] p-2.5 rounded-2xl border border-[#E2E8F0]">
+                  <span className="text-[11px] font-bold text-[#64748B] block mb-1">Переработка (×{settings.overtimeMultiplier || 1.5})</span>
+                  <div className="flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => setOvertimeHours(Math.max(0, overtimeHours - 1))}
+                      className="w-8 h-8 rounded-full bg-white border border-[#CBD5E1] text-[#1E2436] font-black active:scale-90"
+                    >
+                      −
+                    </button>
+                    <span className="text-lg font-black tabular-nums text-[#0284C7]">{overtimeHours}ч</span>
+                    <button
+                      type="button"
+                      onClick={() => setOvertimeHours(overtimeHours + 1)}
+                      className="w-8 h-8 rounded-full bg-[#0284C7] text-white font-black active:scale-90"
+                    >
+                      +
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              <div className="bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
-                <span className="text-[11px] text-slate-400 block mb-1.5 font-medium">
-                  Переработка ({settings.overtimeMultiplier || 1.5}×)
-                </span>
-                <div className="flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() => setOvertimeHours(Math.max(0, overtimeHours - 1))}
-                    className="w-8 h-8 rounded-lg bg-slate-800 text-slate-200 font-bold hover:bg-slate-700 active:scale-95"
-                  >
-                    -
-                  </button>
-                  <span className="text-lg font-bold font-mono text-sky-400">{overtimeHours} ч</span>
-                  <button
-                    type="button"
-                    onClick={() => setOvertimeHours(overtimeHours + 1)}
-                    className="w-8 h-8 rounded-lg bg-slate-800 text-slate-200 font-bold hover:bg-slate-700 active:scale-95"
-                  >
-                    +
-                  </button>
+              {/* Night Hours & Tips */}
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="bg-[#F8FAFC] p-2.5 rounded-2xl border border-[#E2E8F0]">
+                  <span className="text-[11px] font-bold text-[#64748B] block mb-1">Ночные (+{settings.nightBonusPercent || 20}%)</span>
+                  <div className="flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => setNightHours(Math.max(0, nightHours - 1))}
+                      className="w-8 h-8 rounded-full bg-white border border-[#CBD5E1] text-[#1E2436] font-black active:scale-90"
+                    >
+                      −
+                    </button>
+                    <span className="text-lg font-black tabular-nums text-[#3B4BE8]">{nightHours}ч</span>
+                    <button
+                      type="button"
+                      onClick={() => setNightHours(nightHours + 1)}
+                      className="w-8 h-8 rounded-full bg-[#3B4BE8] text-white font-black active:scale-90"
+                    >
+                      +
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </div>
 
-            {/* Night Hours & Tips */}
-            <div className="grid grid-cols-2 gap-2.5 mb-2.5">
-              <div className="bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
-                <span className="text-[11px] text-slate-400 block mb-1.5 font-medium">
-                  Ночные (+{settings.nightBonusPercent || 20}%)
-                </span>
-                <div className="flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() => setNightHours(Math.max(0, nightHours - 1))}
-                    className="w-8 h-8 rounded-lg bg-slate-800 text-slate-200 font-bold hover:bg-slate-700 active:scale-95"
-                  >
-                    -
-                  </button>
-                  <span className="text-lg font-bold font-mono text-indigo-400">{nightHours} ч</span>
-                  <button
-                    type="button"
-                    onClick={() => setNightHours(nightHours + 1)}
-                    className="w-8 h-8 rounded-lg bg-slate-800 text-slate-200 font-bold hover:bg-slate-700 active:scale-95"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
-                <span className="text-[11px] text-slate-400 block mb-1.5 font-medium">Чаевые за смену</span>
-                <div className="relative">
+                <div className="bg-[#F8FAFC] p-2.5 rounded-2xl border border-[#E2E8F0]">
+                  <span className="text-[11px] font-bold text-[#64748B] block mb-1">Чаевые ({settings.currency})</span>
                   <input
                     type="number"
                     value={tips || ''}
                     placeholder="0"
                     onChange={(e) => setTips(Math.max(0, parseInt(e.target.value) || 0))}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-amber-300 font-mono font-bold text-base focus:outline-none focus:border-amber-400"
+                    className="w-full bank-input px-2.5 py-1.5 text-base font-extrabold tabular-nums text-[#B45309]"
                   />
-                  <span className="absolute right-2 top-1.5 text-xs text-slate-500 font-bold">{settings.currency}</span>
                 </div>
               </div>
-            </div>
 
-            {/* Bonus & Deduction */}
-            <div className="grid grid-cols-2 gap-2.5 mb-2.5">
-              <div className="bg-slate-900/80 p-2.5 rounded-2xl border border-slate-800">
-                <span className="text-[11px] text-slate-400 block mb-1 font-medium">Премия (+)</span>
-                <div className="relative">
+              {/* Bonus & Deduction */}
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="bg-[#F8FAFC] p-2.5 rounded-2xl border border-[#E2E8F0]">
+                  <span className="text-[11px] font-bold text-[#64748B] block mb-1">Премия (+)</span>
                   <input
                     type="number"
                     value={bonus || ''}
                     placeholder="0"
                     onChange={(e) => setBonus(Math.max(0, parseInt(e.target.value) || 0))}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-emerald-300 font-mono font-bold text-sm focus:outline-none focus:border-emerald-400"
+                    className="w-full bank-input px-2.5 py-1.5 text-sm font-extrabold tabular-nums text-[#059669]"
                   />
-                  <span className="absolute right-2 top-1 text-[11px] text-slate-500 font-bold">{settings.currency}</span>
                 </div>
-              </div>
-
-              <div className="bg-slate-900/80 p-2.5 rounded-2xl border border-slate-800">
-                <span className="text-[11px] text-slate-400 block mb-1 font-medium">Удержание (-)</span>
-                <div className="relative">
+                <div className="bg-[#F8FAFC] p-2.5 rounded-2xl border border-[#E2E8F0]">
+                  <span className="text-[11px] font-bold text-[#64748B] block mb-1">Удержание (−)</span>
                   <input
                     type="number"
                     value={deduction || ''}
                     placeholder="0"
                     onChange={(e) => setDeduction(Math.max(0, parseInt(e.target.value) || 0))}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-rose-300 font-mono font-bold text-sm focus:outline-none focus:border-rose-400"
+                    className="w-full bank-input px-2.5 py-1.5 text-sm font-extrabold tabular-nums text-[#DC2626]"
                   />
-                  <span className="absolute right-2 top-1 text-[11px] text-slate-500 font-bold">{settings.currency}</span>
                 </div>
               </div>
-            </div>
 
-            {/* Holiday Toggle */}
-            <button
-              type="button"
-              onClick={() => setIsHoliday(!isHoliday)}
-              className={`w-full p-3 rounded-2xl border flex items-center justify-between mb-3 transition-all ${
-                isHoliday
-                  ? 'bg-rose-500/20 border-rose-500/50 text-rose-300 shadow-md'
-                  : 'bg-slate-900/60 border-slate-800 text-slate-400'
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <Flame size={18} className={isHoliday ? 'text-rose-400' : 'text-slate-500'} />
-                <span className="text-xs font-semibold">
-                  Праздничная смена (ставка ×{settings.holidayMultiplier || 2})
-                </span>
-              </div>
-              <div className={`w-5 h-5 rounded-md flex items-center justify-center border ${
-                isHoliday ? 'bg-rose-500 border-rose-400 text-white' : 'border-slate-600'
-              }`}>
-                {isHoliday && <Check size={14} />}
-              </div>
-            </button>
-          </>
-        )}
+              {/* Holiday */}
+              <button
+                type="button"
+                onClick={() => setIsHoliday(!isHoliday)}
+                className={`w-full p-3 rounded-2xl border-2 flex items-center justify-between transition-all ${
+                  isHoliday
+                    ? 'bg-[#FEF2F2] border-[#EF4444] text-[#DC2626]'
+                    : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#475569]'
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  <Flame size={17} />
+                  <span className="text-xs font-extrabold">
+                    Праздничная смена (ставка ×{settings.holidayMultiplier || 2})
+                  </span>
+                </div>
+                <div className={`w-5 h-5 rounded-full flex items-center justify-center border-2 ${
+                  isHoliday ? 'bg-[#EF4444] border-[#EF4444] text-white' : 'border-[#CBD5E1]'
+                }`}>
+                  {isHoliday && <Check size={12} strokeWidth={3} />}
+                </div>
+              </button>
+            </>
+          )}
 
-        {/* Note input */}
-        <div className="mb-4">
+          {/* Note */}
           <input
             type="text"
             value={notes}
-            placeholder="Заметка к смене (необязательно)..."
+            placeholder="Заметка к смене..."
             onChange={(e) => setNotes(e.target.value)}
-            className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-emerald-500"
+            className="w-full bank-input px-3.5 py-2.5 text-xs font-medium"
           />
-        </div>
 
-        {/* Buttons */}
-        <div className="flex items-center gap-2 pt-2 border-t border-slate-800">
-          {existingShift && onDeleteShift && (
+          {/* Footer Buttons */}
+          <div className="flex items-center gap-2 pt-2">
+            {existingShift && onDeleteShift && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (confirm('Удалить эту смену?')) {
+                    onDeleteShift(existingShift.id);
+                    onClose();
+                  }
+                }}
+                className="p-3 rounded-full bg-[#FEF2F2] text-[#EF4444] border border-[#FECACA]"
+                title="Удалить смену"
+              >
+                <Trash2 size={18} />
+              </button>
+            )}
+
             <button
               type="button"
-              onClick={() => {
-                if (confirm(t('confirmDelete', lang))) {
-                  onDeleteShift(existingShift.id);
-                  onClose();
-                }
-              }}
-              className="p-3 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/30 hover:bg-rose-500/25 active:scale-95 transition-all"
-              title="Удалить смену"
+              onClick={onClose}
+              className="flex-1 py-3 rounded-full bg-[#F1F5F9] text-[#475569] text-xs font-bold"
             >
-              <Trash2 size={18} />
+              Отмена
             </button>
-          )}
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex-1 py-3 px-4 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700 active:scale-95 transition-all"
-          >
-            {t('cancel', lang)}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleSave}
-            className="flex-[2] py-3 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-xs font-bold shadow-lg shadow-emerald-500/20 active:scale-95 transition-all flex items-center justify-center gap-1.5"
-          >
-            <Check size={16} />
-            <span>{t('save', lang)}</span>
-          </button>
+            <button
+              type="button"
+              onClick={handleSave}
+              className="flex-[2] py-3 rounded-full btn-yellow text-xs uppercase tracking-wider flex items-center justify-center gap-1.5"
+            >
+              <Check size={16} strokeWidth={2.8} />
+              <span>Сохранить</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

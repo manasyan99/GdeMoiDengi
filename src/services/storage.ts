@@ -197,7 +197,9 @@ export function exportBackupJSON(shifts: Shift[], settings: UserSettings, employ
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `GdeMoiDengi_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+  const now = new Date();
+  const localDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  a.download = `GdeMoiDengi_Backup_${localDate}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }

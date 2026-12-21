@@ -124,3 +124,23 @@ export interface Employee {
   scheduleStartDate: string; // YYYY-MM-DD
 }
 
+export type AlarmMode =
+  | 'before_day_shift'    // Только в дни дневной/суточной смены
+  | 'before_night_shift'  // Только в дни ночной смены
+  | 'log_reminder'        // Напоминание отметить смену (если не отмечена)
+  | 'custom';             // Произвольный будильник по дням недели
+
+export type AlarmSound = 'classic' | 'gentle' | 'urgent';
+
+export interface AlarmItem {
+  id: string;
+  label: string;
+  time: string;           // "HH:MM"
+  enabled: boolean;
+  mode: AlarmMode;
+  days: number[];         // 0=Вс, 1=Пн ... 6=Сб (for custom / log_reminder)
+  sound: AlarmSound;
+  vibrate: boolean;
+  snoozeMinutes: number;  // e.g. 5, 10, 15
+  lastTriggeredDate?: string; // YYYY-MM-DD to avoid double trigger same minute
+}

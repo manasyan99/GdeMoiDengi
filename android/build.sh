@@ -25,6 +25,7 @@ aapt package -f -m \
 echo "==> 2. Compiling Java classes..."
 javac -cp "$ANDROID_JAR" -d "$PROJECT/bin/classes" --release 8 \
     "$PROJECT/gen/com/agy/gdemoidengi/R.java" \
+    "$PROJECT/src/main/java/com/agy/gdemoidengi/AlarmReceiver.java" \
     "$PROJECT/src/main/java/com/agy/gdemoidengi/MainActivity.java"
 
 # 3. D8 with min-api 26
